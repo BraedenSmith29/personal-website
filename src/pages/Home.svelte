@@ -95,9 +95,8 @@
 <style>
     .hero {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: .75rem;
+        align-items: flex-start;
+        gap: 4rem;
         margin-bottom: 4rem;
         padding-bottom: 4rem;
         border-bottom: 1px solid rgba(0, 0, 0, 0.05);
@@ -309,8 +308,8 @@
             justify-content: center;
         }
 
-        .portrait img {
-            max-height: 25vh;
+        .portrait {
+            justify-content: center;
         }
     }
 </style>
