@@ -1,16 +1,34 @@
 <script>
     import {GithubLogo, LinkedinLogo, EnvelopeSimple} from 'phosphor-svelte';
+
+    const now = new Date();
+    const monthsSinceJune2024 = (now.getFullYear() - 2024) * 12 + (now.getMonth() - 5);
+    const experienceString = Math.round(monthsSinceJune2024 / 12);
 </script>
 
 <div class="container">
     <section class="hero">
         <div class="hero-content">
             <h1>Hey, I'm Braeden 👋</h1>
-            <p class="role">Software Developer & Systems Enthusiast</p>
+            <p class="role">Software Developer at Caterpillar</p>
             <p class="bio-short">
                 I'm a software developer at <a href="https://www.caterpillar.com/" class="company-link">Caterpillar</a>
-                based in Fort Worth, Texas. I enjoy building clean, efficient applications and exploring
+                based in Fort Worth, TX. I enjoy building clean, efficient applications and exploring
                 the depths of systems programming and homelab infrastructure.
+            </p>
+            <p class="bio-short">
+                I have {experienceString} years of experience in full stack development working mostly with
+                .NET and PHP backends and a bunch of frontend frameworks.
+            </p>
+            <p class="bio-short">
+                I've spent the last few years working across the stack, from frontend interfaces
+                to backend microservices. My approach to software is rooted in simplicity and
+                reliability. I believe that the best code is the code that's easiest to delete
+                and even easier to understand.
+            </p>
+            <p class="bio-short">
+                Outside of work, I enjoy friday-afternoon bouldering and playing video games or reading on the weekends.
+                In the winter, I try my best to make it out to the mountains to snowboard.
             </p>
 
             <div class="social-links">
@@ -26,40 +44,21 @@
             </div>
         </div>
 
-        <div class="portrait">
-            <img src="/portrait.png" alt="Braeden Smith"/>
-        </div>
-    </section>
-
-    <section class="content-grid">
-        <div class="main-column">
-            <section class="about-section">
-                <h2>About</h2>
-                <p>
-                    I've spent the last few years working across the stack, from frontend interfaces 
-                    to backend microservices. My approach to software is rooted in simplicity and 
-                    reliability. I believe that the best code is the code that's easiest to delete 
-                    and even easier to understand.
-                </p>
-                <p>
-                    Currently, I'm diving deeper into the Go ecosystem and experimenting with 
-                    low-level systems architecture. When I'm not behind a keyboard, you can 
-                    usually find me tinkering with my homelab or reading a good book on 
-                    engineering history.
-                </p>
-            </section>
-        </div>
-
-        <aside class="side-column">
-            <section class="now-section">
-                <h2>Now</h2>
-                <p class="now-subtitle">What I'm focused on at the moment.</p>
-                <ul class="now-list">
-                    <li>Working on <strong>AniMap</strong> to visualize complex series relationships.</li>
-                    <li>Learning more about <strong>distributed systems</strong> and consensus algorithms.</li>
-                    <li>Optimizing my <strong>homelab</strong> for better power efficiency.</li>
-                </ul>
-            </section>
+        <aside class="side-column" style="width: 300px;">
+            <div class="portrait" style="margin-bottom: 20px">
+                <img src="/portrait.png" alt="Braeden Smith"/>
+            </div>
+            <aside class="side-column">
+                <section class="now-section">
+                    <h2>Now</h2>
+                    <p class="now-subtitle">What I'm focused on at the moment.</p>
+                    <ul class="now-list">
+                        <li>Working on <strong>AniMap</strong> to visualize complex series relationships.</li>
+                        <li>Learning more about <strong>distributed systems</strong> and consensus algorithms.</li>
+                        <li>Optimizing my <strong>homelab</strong> for better power efficiency.</li>
+                    </ul>
+                </section>
+            </aside>
         </aside>
     </section>
 </div>
