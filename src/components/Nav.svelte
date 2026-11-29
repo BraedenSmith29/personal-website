@@ -85,16 +85,6 @@
 				</li>
 				<li>
 					<a 
-						bind:this={links['/writings']}
-						href="#/writings" 
-						onclick={(e) => handleNav(e, '/writings')} 
-						class:active={router.path.startsWith('/writings')}
-					>
-						Writings
-					</a>
-				</li>
-				<li>
-					<a 
 						bind:this={links['/contact']}
 						href="#/contact" 
 						onclick={(e) => handleNav(e, '/contact')} 

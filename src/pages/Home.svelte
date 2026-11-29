@@ -1,20 +1,6 @@
 <script>
-    import {GithubLogo, LinkedinLogo, EnvelopeSimple, ArrowRight} from 'phosphor-svelte';
+    import {GithubLogo, LinkedinLogo, EnvelopeSimple} from 'phosphor-svelte';
     import Portrait from '../../static/portrait.png';
-    import { writings } from '../lib/writings.js';
-    import { navigate } from '../lib/router.svelte.js';
-
-    const recentWritings = writings.slice(0, 5);
-
-    function handleWritingClick(e, id) {
-        e.preventDefault();
-        navigate(`/writings/${id}`);
-    }
-
-    function handleViewAll(e) {
-        e.preventDefault();
-        navigate('/writings');
-    }
 </script>
 
 <div class="container">
@@ -62,21 +48,6 @@
                     usually find me tinkering with my homelab or reading a good book on 
                     engineering history.
                 </p>
-            </section>
-
-            <section class="writing-section">
-                <div class="section-header">
-                    <h2>Recent Writing</h2>
-                    <a href="#/writings" class="view-all" onclick={handleViewAll}>View all articles <ArrowRight size={14} /></a>
-                </div>
-                <ul class="article-list">
-                    {#each recentWritings as entry}
-                        <li>
-                            <span class="date">{entry.date}</span>
-                            <a href="#/writings/{entry.id}" onclick={(e) => handleWritingClick(e, entry.id)}>{entry.title}</a>
-                        </li>
-                    {/each}
-                </ul>
             </section>
         </div>
 
