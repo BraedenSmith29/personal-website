@@ -1,5 +1,5 @@
 <script>
-    import {GithubLogo, LinkedinLogo, EnvelopeSimple, ArrowRight} from 'phosphor-svelte';
+    import {GithubLogo, LinkedinLogo, EnvelopeSimple} from 'phosphor-svelte';
 </script>
 
 <div class="container">
@@ -48,27 +48,6 @@
                     engineering history.
                 </p>
             </section>
-
-            <section class="writing-section">
-                <div class="section-header">
-                    <h2>Recent Writing</h2>
-                    <a href="#/writing" class="view-all">View all articles <ArrowRight size={14} /></a>
-                </div>
-                <ul class="article-list">
-                    <li>
-                        <span class="date">May 2026</span>
-                        <a href="#/">Building a faster Go compiler from scratch</a>
-                    </li>
-                    <li>
-                        <span class="date">April 2026</span>
-                        <a href="#/">Why I still use a terminal-based workflow</a>
-                    </li>
-                    <li>
-                        <span class="date">March 2026</span>
-                        <a href="#/">The hidden cost of micro-abstractions</a>
-                    </li>
-                </ul>
-            </section>
         </div>
 
         <aside class="side-column">
@@ -80,12 +59,6 @@
                     <li>Learning more about <strong>distributed systems</strong> and consensus algorithms.</li>
                     <li>Optimizing my <strong>homelab</strong> for better power efficiency.</li>
                 </ul>
-            </section>
-
-            <section class="contact-section">
-                <h2>Get in touch</h2>
-                <p>Always open to interesting projects or just a friendly chat about tech.</p>
-                <a href="mailto:braedensmith629@gmail.com" class="accent-link">braedensmith629@gmail.com</a>
             </section>
         </aside>
     </section>
@@ -180,42 +153,8 @@
         color: var(--muted-color);
     }
 
-    .writing-section {
-        margin-top: 2rem;
-    }
-
-    .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 1.5rem;
-    }
-
-    .view-all {
-        font-size: 0.9rem;
-        color: var(--accent-color);
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-    }
-
-    .article-list {
-        list-style: none;
-        padding: 0;
-    }
-
     .article-list li {
-        margin-bottom: 1rem;
-        display: flex;
-        gap: 1.5rem;
-        align-items: baseline;
-    }
-
-    .date {
-        font-size: 0.85rem;
-        color: var(--muted-color);
-        font-family: monospace;
-        min-width: 85px;
+        display: contents;
     }
 
     .article-list a {
@@ -265,20 +204,10 @@
         color: var(--accent-color);
     }
 
-    .contact-section {
-        margin-top: 4rem;
-    }
-
     .contact-section p {
         font-size: 1rem;
         margin-bottom: 1rem;
         color: var(--muted-color);
-    }
-
-    .accent-link {
-        color: var(--accent-color);
-        font-weight: 600;
-        text-decoration: underline;
     }
 
     @media (max-width: 900px) {
