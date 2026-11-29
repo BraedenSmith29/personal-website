@@ -8,9 +8,9 @@
             <h1>Hey, I'm Braeden 👋</h1>
             <p class="role">Software Developer & Systems Enthusiast</p>
             <p class="bio-short">
-                I'm a software developer based in Fort Worth, Texas. I enjoy building clean,
-                efficient applications and exploring the depths of systems programming and
-                homelab infrastructure.
+                I'm a software developer at <a href="https://www.caterpillar.com/" class="company-link">Caterpillar</a>
+                based in Fort Worth, Texas. I enjoy building clean, efficient applications and exploring
+                the depths of systems programming and homelab infrastructure.
             </p>
 
             <div class="social-links">
@@ -98,6 +98,16 @@
         max-width: 600px;
         margin-bottom: 2rem;
         line-height: 1.7;
+    }
+
+    .company-link {
+        color: var(--accent-color);
+        display: inline-block;
+        margin: 0 0.1em;
+    }
+
+    .company-link:hover {
+        text-decoration: underline;
     }
 
     .social-links {
