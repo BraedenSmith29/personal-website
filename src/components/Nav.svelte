@@ -80,16 +80,6 @@
 						Projects
 					</a>
 				</li>
-				<li>
-					<a
-						bind:this={links['/contact']}
-						href="#/contact"
-						onclick={(e) => handleNav(e, '/contact')}
-						class:active={router.path === '/contact'}
-					>
-						Contact
-					</a>
-				</li>
 			</ul>
 		</div>
 
