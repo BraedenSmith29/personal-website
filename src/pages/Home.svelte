@@ -61,12 +61,6 @@
                     <li>Optimizing my <strong>homelab</strong> for better power efficiency.</li>
                 </ul>
             </section>
-
-            <section class="contact-section">
-                <h2>Get in touch</h2>
-                <p>Always open to interesting projects or just a friendly chat about tech.</p>
-                <a href="mailto:braedensmith629@gmail.com" class="accent-link">braedensmith629@gmail.com</a>
-            </section>
         </aside>
     </section>
 </div>
@@ -160,43 +154,8 @@
         color: var(--muted-color);
     }
 
-    .writing-section {
-        margin-top: 2rem;
-    }
-
-    .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 1.5rem;
-    }
-
-    .view-all {
-        font-size: 0.9rem;
-        color: var(--accent-color);
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-    }
-
-    .article-list {
-        list-style: none;
-        padding: 0;
-        display: grid;
-        grid-template-columns: max-content 1fr;
-        gap: 0 1.5rem;
-    }
-
     .article-list li {
         display: contents;
-    }
-
-    .date {
-        grid-column: 1;
-        margin-bottom: 1rem;
-        font-size: 0.85rem;
-        color: var(--muted-color);
-        font-family: monospace;
     }
 
     .article-list a {
@@ -252,20 +211,10 @@
         color: var(--accent-color);
     }
 
-    .contact-section {
-        margin-top: 4rem;
-    }
-
     .contact-section p {
         font-size: 1rem;
         margin-bottom: 1rem;
         color: var(--muted-color);
-    }
-
-    .accent-link {
-        color: var(--accent-color);
-        font-weight: 600;
-        text-decoration: underline;
     }
 
     @media (max-width: 900px) {
