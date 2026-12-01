@@ -14,22 +14,28 @@
             <p class="role">Software Developer at Caterpillar</p>
             <p class="bio-short">
                 I'm a software developer at <a href="https://www.caterpillar.com/" class="company-link">Caterpillar</a>
-                based in Fort Worth, TX. I enjoy building clean, efficient applications and exploring
-                the depths of systems programming and homelab infrastructure.
-            </p>
-            <p class="bio-short">
-                I have {experienceString} years of experience in full stack development working mostly with
+                in Fort Worth, TX. I have {experienceString} years of experience in full stack development working mostly with
                 .NET and PHP backends and a bunch of frontend frameworks.
             </p>
             <p class="bio-short">
-                I've spent the last few years working across the stack, from frontend interfaces
-                to backend microservices. My approach to software is rooted in simplicity and
-                reliability. I believe that the best code is the code that's easiest to delete
-                and even easier to understand.
+                I got into software development making Minecraft mods as a kid and continued to develop my
+                skills until until I got into web development. Regardless of what I'm building, my real
+                passion is for building robust systems. 
             </p>
             <p class="bio-short">
-                Outside of work, I enjoy friday-afternoon bouldering and playing video games or reading on the weekends.
+                My real hobby is tinkering. I run a homelab full of containers that I probably don't need,
+                and it's where most of my side projects end up living. Lately that's AniMap, which turns
+                tangled anime series relationships into something you can actually explore, and Dedupe,
+                a little Firefox extension that quietly closes your duplicate tabs so you don't have to.
+            </p>
+            <p class="bio-short">
+                Away from the keyboard, I'm happiest at home with my wife and our dog, who is the
+                unofficial supervisor of every project I work on and takes the job very seriously.
+                I also enjoy friday-afternoon bouldering and playing video games or reading on the weekends.
                 In the winter, I try my best to make it out to the mountains to snowboard.
+            </p>
+            <p class="bio-short">
+                If you have any questions about my work or want to reach out, feel free to say hi!
             </p>
 
             <div class="social-links">
@@ -51,12 +57,12 @@
             </div>
             <aside class="side-column">
                 <section class="now-section">
-                    <h2>Now</h2>
-                    <p class="now-subtitle">What I'm focused on at the moment.</p>
+                    <h2>How I work</h2>
+                    <p class="now-subtitle">A few habits I try to stick to.</p>
                     <ul class="now-list">
-                        <li>Working on <strong>AniMap</strong> to visualize complex series relationships.</li>
-                        <li>Learning more about <strong>distributed systems</strong> and consensus algorithms.</li>
-                        <li>Optimizing my <strong>homelab</strong> for better power efficiency.</li>
+                        <li><strong>Keep it clean.</strong> Code that's easy to read saves a headache later, for me and whoever comes next.</li>
+                        <li><strong>Keep it simple.</strong> The boring solution that works usually beats the clever one.</li>
+                        <li><strong>Stay curious.</strong> I'd rather ask the question than guess, and I like learning how things actually work.</li>
                     </ul>
                 </section>
             </aside>
@@ -97,7 +103,6 @@
         font-size: 1.15rem;
         color: var(--text-color);
         max-width: 600px;
-        margin-bottom: 2rem;
         line-height: 1.7;
     }
 
