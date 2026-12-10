@@ -1,6 +1,5 @@
 <script>
   import LinkButton from './components/LinkButton.svelte';
-  import Resume from '.././static/Resume.pdf';
 </script>
 
 <main>
@@ -8,5 +7,5 @@
   <p class="body-text">One day, this website may be cooler. Until then, here are some links!</p>
   <LinkButton href="https://github.com/braedensmith29">GitHub</LinkButton>
   <LinkButton href="https://linkedin.com/in/braedensmith29/">LinkedIn</LinkButton>
-  <LinkButton href="{Resume}">Resume</LinkButton>
+  <LinkButton href="/Resume.pdf">Resume</LinkButton>
 </main>
