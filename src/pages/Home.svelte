@@ -39,13 +39,16 @@
 
         <div class="social-links">
             <a href="https://github.com/BraedenSmith29" target="_blank" rel="noopener noreferrer">
-                <GithubLogo size={20}/> GitHub
+                <GithubLogo class="social-icon" size="1.25rem" />
+                <span>GitHub</span>
             </a>
             <a href="https://www.linkedin.com/in/braedensmith29/" target="_blank" rel="noopener noreferrer">
-                <LinkedinLogo size={20}/> LinkedIn
+                <LinkedinLogo class="social-icon" size="1.25rem" />
+                <span>LinkedIn</span>
             </a>
             <a href="mailto:braedensmith629@gmail.com">
-                <EnvelopeSimple size={20}/> Email
+                <EnvelopeSimple class="social-icon" size="1.25rem" />
+                <span>Email</span>
             </a>
         </div>
     </section>
@@ -114,7 +117,10 @@
         gap: 0.5rem;
         color: var(--text-color);
         font-weight: 500;
-        font-size: 0.95rem;
+    }
+
+    .social-links span {
+        text-box: trim-both cap alphabetic;
     }
 
     .social-links a:hover {
