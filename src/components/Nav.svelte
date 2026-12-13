@@ -3,82 +3,64 @@
 	import StatusLine from './StatusLine.svelte';
 	import { router, navigate } from '../lib/router.svelte.js';
 
-	let links = $state({});
-	let indicatorStyle = $state('opacity: 0');
+	const currentPath = $derived("/" + router.path.split('/')[1]);
 
-	function handleNav(e, newPath) {
-		e.preventDefault();
-		navigate(newPath);
-	}
+	let linkElements = $state([]);
+	const activeLink = $derived(linkElements[currentPath]);
+
+	let indicatorStyle = $derived(getIndicatorStyle(activeLink));
 
 	function updateIndicator() {
-		let activeEl = links[router.path];
-		if (router.path.startsWith('/projects')) {
-			activeEl = links['/projects'];
-		}
-		if (router.path === '/contact') {
-			activeEl = links['/contact'];
-		}
-		if (activeEl) {
-			const left = activeEl.offsetLeft + activeEl.offsetWidth / 2;
-			indicatorStyle = `left: ${left}px; opacity: 1;`;
+		indicatorStyle = getIndicatorStyle(activeLink);
+	}
+
+	function getIndicatorStyle(element) {
+		if (element) {
+			const left = element.offsetLeft + element.offsetWidth / 2;
+			return `left: ${left}px; opacity: 1;`;
 		} else {
-			indicatorStyle = 'opacity: 0;';
+			return 'opacity: 0;';
 		}
 	}
 
-	$effect(() => {
-		// Re-run whenever the path changes
-		router.path;
-		// Wait for a tick to ensure DOM is ready (though usually fine in $effect)
-		updateIndicator();
-	});
-
 	onMount(() => {
-		updateIndicator();
 		window.addEventListener('resize', updateIndicator);
 		return () => window.removeEventListener('resize', updateIndicator);
 	});
+
+	function handleNav(e) {
+		e.preventDefault();
+		navigate(e.target.getAttribute('href'));
+	}
 </script>
+
+{#snippet navLink(href, pageName)}
+	<a {href}
+	   onclick={handleNav}
+	   bind:this={linkElements[href]}
+	   class:active={href === currentPath}
+	>
+		{pageName}
+	</a>
+{/snippet}
 
 <nav>
 	<div class="nav-content">
 		<div class="nav-left">
-			<a href="#/" onclick={(e) => handleNav(e, '/')} class="name">Braeden Smith</a>
+			<a href="/" onclick={handleNav} class="name">Braeden Smith</a>
 		</div>
-		
+
 		<div class="nav-center">
 			<ul class="links">
 				<li class="nav-indicator" style={indicatorStyle} aria-hidden="true"></li>
 				<li>
-					<a 
-						bind:this={links['/']}
-						href="#/" 
-						onclick={(e) => handleNav(e, '/')} 
-						class:active={router.path === '/'}
-					>
-						Home
-					</a>
+					{@render navLink("/", "Home")}
 				</li>
 				<li>
-					<a 
-						bind:this={links['/resume']}
-						href="#/resume" 
-						onclick={(e) => handleNav(e, '/resume')} 
-						class:active={router.path === '/resume'}
-					>
-						Resume
-					</a>
+					{@render navLink("/resume", "Resume")}
 				</li>
 				<li>
-					<a 
-						bind:this={links['/projects']}
-						href="#/projects" 
-						onclick={(e) => handleNav(e, '/projects')} 
-						class:active={router.path.startsWith('/projects')}
-					>
-						Projects
-					</a>
+					{@render navLink("/projects", "Projects")}
 				</li>
 			</ul>
 		</div>
@@ -172,7 +154,7 @@
 			grid-template-columns: 1fr 1fr;
 			gap: 1.5rem;
 		}
-		
+
 		.nav-center {
 			grid-row: 2;
 			grid-column: 1 / span 2;
@@ -196,7 +178,7 @@
 		.nav-right {
 			display: none;
 		}
-		
+
 		.links {
 			gap: .75rem;
 			padding: 0.4rem 1rem;
