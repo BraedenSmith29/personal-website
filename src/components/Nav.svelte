@@ -138,7 +138,7 @@
 
 	.nav-indicator {
 		position: absolute;
-		bottom: 6px;
+		bottom: 3px;
 		width: 4px;
 		height: 4px;
 		background: var(--accent-color);
