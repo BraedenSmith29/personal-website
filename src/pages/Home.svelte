@@ -55,11 +55,11 @@
 
         <section class="how-i-work-section">
             <h2>How I Work</h2>
-            <p class="how-i-work-subtitle">A few habits I try to stick to.</p>
+            <p class="how-i-work-subtitle">A few habits I like to stick to</p>
             <ul class="how-i-work-list">
-                <li><strong>Keep it clean.</strong> Code that's easy to read saves a headache later, for me and whoever comes next.</li>
-                <li><strong>Keep it simple.</strong> The boring solution that works usually beats the clever one.</li>
-                <li><strong>Stay curious.</strong> I'd rather ask the question than guess, and I like learning how things actually work.</li>
+                <li><strong>Dig deeper.</strong> I'd rather do the research than guess. I want to know how things actually work.</li>
+                <li><strong>Write for people.</strong> Code that's easy to read always saves a headache later.</li>
+                <li><strong>Keep it simple.</strong> The boring solution usually beats the clever one.</li>
             </ul>
         </section>
     </aside>
@@ -105,6 +105,7 @@
     .social-links {
         display: flex;
         gap: 2rem;
+        margin-top: 20px;
     }
 
     .social-links a {
@@ -143,7 +144,7 @@
 
     .how-i-work-section {
         background: #fafafa;
-        padding: 2rem;
+        padding: 1.5rem 2rem;
         border-radius: 8px;
         border: 1px solid rgba(0, 0, 0, 0.03);
     }
