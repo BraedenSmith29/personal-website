@@ -11,7 +11,7 @@
 
 <div class="container">
 	<header class="projects-header">
-		<h1>Projects</h1>
+		<h1 class="page-title">Projects</h1>
 		<p class="subtitle">A selection of things I've built, from web apps to browser extensions and infrastructure.</p>
 	</header>
 

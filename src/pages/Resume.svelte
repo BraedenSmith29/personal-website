@@ -84,7 +84,7 @@
 <div class="container">
 	<header class="resume-header">
 		<div class="header-content">
-			<h1>Resume</h1>
+			<h1 class="page-title">Resume</h1>
 			<p class="subtitle">A brief overview of my professional experience and skills.</p>
 		</div>
 		<div class="cv-downloads">
@@ -96,20 +96,14 @@
 	</header>
 
 	<section class="summary-section">
-		<div class="section-title">
-			<User size={24} />
-			<h2>Summary</h2>
-		</div>
+		<h2 class="section-title"><User size={24} aria-hidden="true" />Summary</h2>
 		<div class="summary-text">
 			<p>{summary}</p>
 		</div>
 	</section>
 
 	<section class="skills-section">
-		<div class="section-title">
-			<Code size={24} />
-			<h2>Skills</h2>
-		</div>
+		<h2 class="section-title"><Code size={24} aria-hidden="true" />Skills</h2>
 		<div class="skills-grid">
 			<div class="skill-group">
 				<h3>Languages</h3>
@@ -145,10 +139,7 @@
 	</section>
 
 	<section class="experience-section">
-		<div class="section-title">
-			<Briefcase size={24} />
-			<h2>Experience</h2>
-		</div>
+		<h2 class="section-title"><Briefcase size={24} aria-hidden="true" />Experience</h2>
 		<div class="resume-list">
 			{#each experience as job}
 				<div class="resume-item">
@@ -177,10 +168,7 @@
 	</section>
 
 	<section class="education-section">
-		<div class="section-title">
-			<GraduationCap size={24} />
-			<h2>Education</h2>
-		</div>
+		<h2 class="section-title"><GraduationCap size={24} aria-hidden="true" />Education</h2>
 		<div class="resume-item">
 			<div class="resume-item-header">
 				<h3 class="institution">{education.institution}</h3>
@@ -203,17 +191,11 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		margin-bottom: 4rem;
-	}
-
-	.header-content h1 {
-		font-size: 3.5rem;
-		margin-bottom: 0.5rem;
-		line-height: 1;
+		margin-bottom: 2rem;
 	}
 
 	.subtitle {
-		font-size: 1.25rem;
+		font-size: 1.1rem;
 		color: var(--muted-color);
 		margin: 0;
 	}
@@ -251,16 +233,27 @@
 
 	.section-title {
 		display: flex;
-		align-items: center;
-		gap: 1rem;
+		position: relative;
+		padding-bottom: calc(0.5rem + 2px);
 		margin-bottom: 1rem;
-		color: var(--accent-color);
+		font-size: 2rem;
 	}
 
-	.section-title h2 {
-		margin-bottom: 0;
-		font-size: 2rem;
-		color: var(--text-color);
+	.section-title :global(svg) {
+		color: var(--accent-color);
+		align-self: center;
+		flex-shrink: 0;
+		margin-right: 0.5rem;
+	}
+
+	.section-title::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 2.5rem;
+		height: 2px;
+		background: rgba(0, 0, 0, 0.2);
 	}
 
 	.skills-section, .experience-section, .education-section, .summary-section {
@@ -281,7 +274,7 @@
 	}
 
 	.skill-group h3 {
-		font-size: 1.25rem;
+		font-size: 1.5rem;
 		margin-bottom: 1rem;
 	}
 
@@ -326,12 +319,20 @@
 	.resume-item {
 		padding: 1.5rem;
 		margin: 0 -1.5rem;
-		transition: background-color 0.2s ease;
 		position: relative;
 	}
 
-	.resume-item:hover {
+	.resume-list > .resume-item:first-child, .education-section > .resume-item {
+		padding-top: 0;
+	}
+
+	.education-section > .resume-item {
+		transition: background-color 0.2s ease, opacity 0.2s ease;
+	}
+
+	.education-section > .resume-item:hover {
 		background-color: rgba(0, 0, 0, 0.03);
+		opacity: 0.9;
 		border-radius: 8px;
 	}
 
@@ -378,7 +379,7 @@
 		display: flex;
 		gap: 0.5rem;
 		flex-wrap: wrap;
-		margin-bottom: 1.3rem;
+		margin-bottom: 1rem;
 	}
 
 	.tech-tag {
@@ -407,8 +408,7 @@
 		content: '•';
 		position: absolute;
 		left: 0;
-		color: var(--muted-color);
-		opacity: 0.5;
+		color: var(--accent-color);
 	}
 
 	.degree {
@@ -440,12 +440,6 @@
 			grid-template-columns: 1fr;
 		}
 
-		.resume-item-header {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.25rem;
-		}
-
 		.cv-downloads {
 			flex-direction: column;
 			width: 100%;
@@ -453,6 +447,18 @@
 
 		.edu-meta {
 			flex-wrap: wrap;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.resume-item-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.25rem;
+		}
+
+		.job-title, .institution, .skill-group h3 {
+			font-size: 1.25rem;
 		}
 	}
 </style>
