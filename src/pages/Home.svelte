@@ -12,6 +12,9 @@
             <h1>Hey, I'm Braeden 👋</h1>
             <p>Software Developer at Caterpillar</p>
         </hgroup>
+
+        <img class="portrait" src="/portrait.png" alt="Braeden Smith"/>
+
         <div class="about-content">
             <p>
                 I'm a software developer at
@@ -56,7 +59,7 @@
     </section>
 
     <aside>
-        <img id="portrait" src="/portrait.png" alt="Braeden Smith"/>
+        <img class="portrait" src="/portrait.png" alt="Braeden Smith"/>
 
         <section class="how-i-work">
             <h2>How I Work</h2>
@@ -91,6 +94,10 @@
         font-size: 1.25rem;
         font-style: italic;
         color: var(--accent-color);
+    }
+
+    .about img.portrait {
+        display: none;
     }
 
     .about-content p {
@@ -137,7 +144,7 @@
         margin-top: 0.5rem;
     }
 
-    img#portrait {
+    img.portrait {
         border: 1px solid rgba(0, 0, 0, 0.1);
         border-radius: 0.5rem;
     }
@@ -187,10 +194,15 @@
             align-items: center;
         }
 
-        aside {
+        .about img.portrait {
+            display: block;
             width: 100%;
-            min-width: 0;
-            margin-top: 0;
+            max-width: 18.75rem;
+            margin: 0.5rem auto;
+        }
+
+        aside {
+            display: none;
         }
 
         .how-i-work {
