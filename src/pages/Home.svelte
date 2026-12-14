@@ -124,6 +124,7 @@
         align-items: center;
         font-weight: 500;
         color: var(--text-color);
+        user-select: none;
 
         &:hover {
             color: var(--accent-color);

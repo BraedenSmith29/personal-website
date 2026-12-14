@@ -3,35 +3,28 @@
 </script>
 
 <div class="nav-container">
-	<nav>
-		<div class="nav-left">
-			<a href="/" class="name">Braeden Smith</a>
-		</div>
+	<div class="nav-left">
+		<a href="/" class="name">Braeden Smith</a>
+	</div>
 
-		<div class="nav-center">
-			<ul class="links">
-				<li>
-					<a href="/" class="active">Home</a>
-				</li>
-				<li>
-					<a href="/Resume.pdf" target="_blank">Resume</a>
-				</li>
-			</ul>
-		</div>
-
-		<div class="nav-right">
-			<StatusLine />
-		</div>
+	<nav class="nav-center">
+		<ul class="links">
+			<li>
+				<a href="/" class="active">Home</a>
+			</li>
+			<li>
+				<a href="/Resume.pdf" target="_blank">Resume</a>
+			</li>
+		</ul>
 	</nav>
+
+	<div class="nav-right">
+		<StatusLine />
+	</div>
 </div>
 
 <style>
 	.nav-container {
-		padding: 1rem 0;
-		border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-	}
-
-	nav {
 		display: grid;
 		grid-template-columns: 1fr auto 1fr;
 		gap: 1rem;
@@ -64,6 +57,10 @@
 		text-decoration: none;
 	}
 
+	nav {
+		user-select: none;
+	}
+
 	.links {
 		position: relative;
 		display: flex;
@@ -88,10 +85,6 @@
 
 	@media (max-width: 45rem) {
 		.nav-container {
-			padding: 0.75rem 0;
-		}
-
-		nav {
 			grid-template-columns: minmax(0, 1fr) auto;
 			padding: 0 1rem;
 		}
