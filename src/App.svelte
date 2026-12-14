@@ -1,11 +1,23 @@
 <script>
-  import LinkButton from './components/LinkButton.svelte';
+	import Nav from './components/Nav.svelte';
+	import Home from './pages/Home.svelte';
 </script>
 
+<Nav />
 <main>
-  <h1 class="header-text">👋 Hey, I'm <span class="fancy-name">Braeden</span>!</h1>
-  <p class="body-text">One day, this website may be cooler. Until then, here are some links!</p>
-  <LinkButton href="https://github.com/braedensmith29">GitHub</LinkButton>
-  <LinkButton href="https://linkedin.com/in/braedensmith29/">LinkedIn</LinkButton>
-  <LinkButton href="/Resume.pdf">Resume</LinkButton>
+	<Home />
 </main>
+
+<style>
+	main {
+		max-width: 65rem;
+		padding: 4rem 2rem;
+		margin: 0 auto;
+	}
+
+	@media (max-width: 45rem) {
+		main {
+			padding: 2rem;
+		}
+	}
+</style>
