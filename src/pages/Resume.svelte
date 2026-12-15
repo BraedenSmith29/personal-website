@@ -1,7 +1,6 @@
 <script>
 	import { Briefcase, GraduationCap, Code, User, FilePdf } from 'phosphor-svelte';
-
-	const summary = "Software Developer with 2+ years of experience shipping production web applications. Experienced across the full stack with a focus on performance, reliability, and clean system design. Passionate about building things people users love to use.";
+	import SkillBadge from "../components/SkillBadge.svelte";
 
 	const experience = [
 		{
@@ -42,43 +41,6 @@
 			]
 		}
 	];
-
-	const skills = {
-		languages: [
-			{ name: 'PHP', icon: 'php' },
-			{ name: 'TypeScript', icon: 'typescript' },
-			{ name: 'JavaScript', icon: 'javascript' },
-			{ name: 'SQL', icon: 'sqlite' },
-			{ name: 'HTML5', icon: 'html5' },
-			{ name: 'CSS3', icon: 'css3' },
-			{ name: 'C#', icon: 'dotnet' },
-			{ name: 'Java', icon: 'openjdk' },
-			{ name: 'Go', icon: 'go' },
-			{ name: 'C++', icon: 'cplusplus' },
-			{ name: 'Python', icon: 'python' },
-			{ name: 'Ruby', icon: 'ruby' }
-		],
-		technologies: [
-			{ name: 'React', icon: 'react' },
-			{ name: 'jQuery', icon: 'jquery' },
-			{ name: 'Svelte', icon: 'svelte' },
-			{ name: 'Ruby on Rails', icon: 'rubyonrails' },
-			{ name: 'Docker', icon: 'docker' },
-			{ name: 'Bash', icon: 'gnubash' },
-			{ name: 'Git', icon: 'git' },
-			{ name: 'GitHub', icon: 'github' },
-			{ name: 'GitLab', icon: 'gitlab' }
-		]
-	};
-
-	const education = {
-		institution: 'Texas A&M University',
-		degree: 'Bachelor of Science in Computer Science',
-		minor: 'Engineering Project Management',
-		location: 'College Station, TX',
-		graduated: 'May 2024',
-		gpa: '3.826'
-	};
 </script>
 
 <div class="container">
@@ -98,7 +60,11 @@
 	<section class="summary-section">
 		<h2 class="section-title"><User size={24} aria-hidden="true" />Summary</h2>
 		<div class="summary-text">
-			<p>{summary}</p>
+			<p>
+				Software Developer with 2+ years of experience shipping production web applications. Experienced
+				across the full stack with a focus on performance, reliability, and clean system design. Passionate
+				about building things people users love to use.
+			</p>
 		</div>
 	</section>
 
@@ -108,31 +74,32 @@
 			<div class="skill-group">
 				<h3>Languages</h3>
 				<div class="tags">
-					{#each skills.languages as lang}
-						<span class="tag">
-							<span 
-								class="skill-icon" 
-								style="--icon-url: url('https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/{lang.icon}.svg')"
-								aria-hidden="true"
-							></span>
-							{lang.name}
-						</span>
-					{/each}
+					<SkillBadge skill="TypeScript" slug="typescript" />
+					<SkillBadge skill="JavaScript" slug="javascript" />
+					<SkillBadge skill="C#" slug="dotnet" />
+					<SkillBadge skill="SQL" slug="sqlite" />
+					<SkillBadge skill="PHP" slug="php" />
+					<SkillBadge skill="HTML" slug="html5" />
+					<SkillBadge skill="CSS" slug="css" />
+					<SkillBadge skill="Java" slug="openjdk" />
+					<SkillBadge skill="Go" slug="go" />
+					<SkillBadge skill="C++" slug="cplusplus" />
+					<SkillBadge skill="Python" slug="python" />
+					<SkillBadge skill="Ruby" slug="ruby" />
 				</div>
 			</div>
 			<div class="skill-group">
 				<h3>Technologies</h3>
 				<div class="tags">
-					{#each skills.technologies as tech}
-						<span class="tag">
-							<span 
-								class="skill-icon" 
-								style="--icon-url: url('https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/{tech.icon}.svg')"
-								aria-hidden="true"
-							></span>
-							{tech.name}
-						</span>
-					{/each}
+					<SkillBadge skill="React" slug="react" />
+					<SkillBadge skill="jQuery" slug="jquery" />
+					<SkillBadge skill="CSvelte" slug="svelte" />
+					<SkillBadge skill="Ruby on Rails" slug="rubyonrails" />
+					<SkillBadge skill="Docker" slug="docker" />
+					<SkillBadge skill="Bash" slug="gnubash" />
+					<SkillBadge skill="Git" slug="git" />
+					<SkillBadge skill="GitHub" slug="github" />
+					<SkillBadge skill="GitLab" slug="gitlab" />
 				</div>
 			</div>
 		</div>
@@ -171,16 +138,16 @@
 		<h2 class="section-title"><GraduationCap size={24} aria-hidden="true" />Education</h2>
 		<div class="resume-item">
 			<div class="resume-item-header">
-				<h3 class="institution">{education.institution}</h3>
-				<span class="dates">Graduated {education.graduated}</span>
+				<h3 class="institution">Texas A&M University</h3>
+				<span class="dates">Graduated May 2024</span>
 			</div>
-			<p class="degree">{education.degree}</p>
+			<p class="degree">Bachelor of Science in Computer Science</p>
 			<div class="edu-meta">
-				<span>{education.minor}</span>
+				<span>Engineering Project Management</span>
 				<span class="separator">•</span>
-				<span>GPA: {education.gpa}</span>
+				<span>GPA: 3.826</span>
 				<span class="separator">•</span>
-				<span>{education.location}</span>
+				<span>College Station, TX</span>
 			</div>
 		</div>
 	</section>
@@ -264,7 +231,6 @@
 		font-size: 1.1rem;
 		line-height: 1.7;
 		color: var(--text-color);
-		max-width: 800px;
 	}
 
 	.skills-grid {
