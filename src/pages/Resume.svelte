@@ -1,46 +1,7 @@
 <script>
 	import { Briefcase, GraduationCap, Code, User, FilePdf } from 'phosphor-svelte';
 	import SkillBadge from "../components/SkillBadge.svelte";
-
-	const experience = [
-		{
-			company: 'Paycom',
-			title: 'Software Developer III',
-			location: 'Irving, TX',
-			dates: 'June 2024 - February 2026',
-			tech: ['PHP', 'JavaScript', 'React', 'SQL'],
-			points: [
-				'Led development and release of a critical new feature integrating I-9 and E-Verify employment verification into the onboarding process, securing contracts worth upwards of $3 million.',
-				'Redesigned a legacy customer dashboard using React and a modern services architecture, enhancing usability and speed on a critical high-traffic page.',
-				'Substantially reduced response times and improved job queue efficiency by optimizing several high-impact processes to run ~25x faster through parallelization.',
-				'Ensured safe, high-quality releases by thoroughly validating new code through manual and unit testing.',
-				'Partnered with customer support to rapidly diagnose and resolve customer-reported bugs and configuration issues.'
-			]
-		},
-		{
-			company: 'Marathon Petroleum Company',
-			title: 'Applications Developer Intern',
-			location: 'San Antonio, TX',
-			dates: 'August 2022 - December 2022',
-			tech: ['C#', '.NET'],
-			points: [
-				'Led a team of interns to develop a new invoicing website using .NET Blazor, earning first place in a term-long hackathon.',
-				'Built a webpage with .NET Blazor to aggregate customer credit limit data and generate formatted Excel reports, saving accounting teams dozens of hours each quarter.',
-				'Enhanced an internal cost reporting platform by implementing key feature upgrades and resolving critical defects.',
-				'Partnered with subject matter experts and analysts to ensure complete understanding of user requirements.'
-			]
-		},
-		{
-			company: 'Texas A&M University - Help Desk Central',
-			title: 'Student Coordinator (Shift Supervisor)',
-			location: 'College Station, TX',
-			dates: 'March 2021 - May 2024',
-			points: [
-				'Supervised 15-20 technicians and served as the primary escalation point in a high-volume IT support center.',
-				'Designed and led training initiatives for new hires, improving onboarding efficiency and technical consistency.'
-			]
-		}
-	];
+	import ExperienceItem from "../components/ExperienceItem.svelte";
 </script>
 
 <div class="container">
@@ -108,29 +69,58 @@
 	<section class="experience-section">
 		<h2 class="section-title"><Briefcase size={24} aria-hidden="true" />Experience</h2>
 		<div class="resume-list">
-			{#each experience as job}
-				<div class="resume-item">
-					<div class="resume-item-header">
-						<div class="job-info">
-							<h3 class="job-title">{job.title}</h3>
-							<p class="company">{job.company} • {job.location}</p>
-						</div>
-						<span class="dates">{job.dates}</span>
-					</div>
-					{#if job.tech}
-						<div class="tech-stack">
-							{#each job.tech as t}
-								<span class="tech-tag">{t}</span>
-							{/each}
-						</div>
-					{/if}
-					<ul class="resume-points">
-						{#each job.points as point}
-							<li>{point}</li>
-						{/each}
-					</ul>
+			<ExperienceItem
+				title="Software Developer III"
+				company="Paycom"
+				location="Irving, TX"
+				dates="June 2024 - February 2026"
+			>
+				<div class="tech-stack">
+					<span class="tech-tag">PHP</span>
+					<span class="tech-tag">JavaScript</span>
+					<span class="tech-tag">React</span>
+					<span class="tech-tag">SQL</span>
 				</div>
-			{/each}
+
+				<ul class="resume-points">
+					<li>Led development and release of a critical new feature integrating I-9 and E-Verify employment verification into the onboarding process, securing contracts worth upwards of $3 million.</li>
+					<li>Redesigned a legacy customer dashboard using React and a modern services architecture, enhancing usability and speed on a critical high-traffic page.</li>
+					<li>Substantially reduced response times and improved job queue efficiency by optimizing several high-impact processes to run ~25x faster through parallelization.</li>
+					<li>Ensured safe, high-quality releases by thoroughly validating new code through manual and unit testing.</li>
+					<li>Partnered with customer support to rapidly diagnose and resolve customer-reported bugs and configuration issues.</li>
+				</ul>
+			</ExperienceItem>
+
+			<ExperienceItem
+				title="Applications Developer Intern"
+				company="Marathon Petroleum Company"
+				location="San Antonio, TX"
+				dates="August 2022 - December 2022"
+			>
+				<div class="tech-stack">
+					<span class="tech-tag">C#</span>
+					<span class="tech-tag">.NET</span>
+				</div>
+
+				<ul class="resume-points">
+					<li>Led a team of interns to develop a new invoicing website using .NET Blazor, earning first place in a term-long hackathon.</li>
+					<li>Built a webpage with .NET Blazor to aggregate customer credit limit data and generate formatted Excel reports, saving accounting teams dozens of hours each quarter.</li>
+					<li>Enhanced an internal cost reporting platform by implementing key feature upgrades and resolving critical defects.</li>
+					<li>Partnered with subject matter experts and analysts to ensure complete understanding of user requirements.</li>
+				</ul>
+			</ExperienceItem>
+
+			<ExperienceItem
+				title="Student Coordinator (Shift Supervisor)"
+				company="Texas A&M University - Help Desk Central"
+				location="College Station, TX"
+				dates="March 2021 - May 2024"
+			>
+				<ul class="resume-points">
+					<li>Supervised 15-20 technicians and served as the primary escalation point in a high-volume IT support center.</li>
+					<li>Designed and led training initiatives for new hires, improving onboarding efficiency and technical consistency.</li>
+				</ul>
+			</ExperienceItem>
 		</div>
 	</section>
 
@@ -288,7 +278,7 @@
 		position: relative;
 	}
 
-	.resume-list > .resume-item:first-child, .education-section > .resume-item {
+	.education-section > .resume-item {
 		padding-top: 0;
 	}
 
@@ -320,17 +310,8 @@
 		gap: 1rem;
 	}
 
-	.job-title, .institution {
+	.institution {
 		font-size: 1.5rem;
-		margin-bottom: 0;
-	}
-
-	.company {
-		font-family: var(--header-font);
-		color: var(--accent-color);
-		font-weight: 500;
-		font-size: 1.1rem;
-		margin-top: 0.25rem;
 		margin-bottom: 0;
 	}
 
@@ -423,7 +404,7 @@
 			gap: 0.25rem;
 		}
 
-		.job-title, .institution, .skill-group h3 {
+		.institution, .skill-group h3 {
 			font-size: 1.25rem;
 		}
 	}
