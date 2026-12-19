@@ -54,7 +54,7 @@
 				<div class="tags">
 					<SkillBadge skill="React" slug="react" />
 					<SkillBadge skill="jQuery" slug="jquery" />
-					<SkillBadge skill="CSvelte" slug="svelte" />
+					<SkillBadge skill="Svelte" slug="svelte" />
 					<SkillBadge skill="Ruby on Rails" slug="rubyonrails" />
 					<SkillBadge skill="Docker" slug="docker" />
 					<SkillBadge skill="Bash" slug="gnubash" />
