@@ -302,6 +302,10 @@
 		background: rgba(0, 0, 0, 0.05);
 	}
 
+	.resume-list > :global(*:last-child) {
+		padding-bottom: 0;
+	}
+
 	.resume-item-header {
 		display: flex;
 		justify-content: space-between;
