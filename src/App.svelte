@@ -1,13 +1,25 @@
 <script>
 	import Nav from './components/Nav.svelte';
 	import Home from './pages/Home.svelte';
+	import Resume from './pages/Resume.svelte';
+	import { router } from './lib/router.svelte.js';
+
+	const pages = {
+		'/': Home,
+		'/resume': Resume,
+	};
+
+	let Page = $derived.by(() => {
+		if (pages[router.path]) return pages[router.path];
+		return Home;
+	});
 </script>
 
 <header>
 	<Nav />
 </header>
 <main>
-	<Home />
+	<Page />
 </main>
 
 <style>

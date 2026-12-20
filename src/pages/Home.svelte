@@ -62,7 +62,7 @@
         <img class="portrait" src="/portrait.png" alt="Braeden Smith"/>
 
         <section class="how-i-work">
-            <h2>How I Work</h2>
+            <h3>How I Work</h3>
             <p>A few habits I like to stick to</p>
             <ul>
                 <li><strong>Dig deeper.</strong> I'd rather do the research than guess. I want to know how things actually work.</li>
@@ -157,7 +157,7 @@
         border-radius: 0.5rem;
     }
 
-    .how-i-work h2 {
+    .how-i-work h3 {
         margin-bottom: .5rem;
     }
 

@@ -1,19 +1,36 @@
 <script>
 	import StatusLine from './StatusLine.svelte';
+	import { router, navigate } from '../lib/router.svelte.js';
+
+	const currentPath = $derived("/" + router.path.split('/')[1]);
+
+	function handleNav(e) {
+		e.preventDefault();
+		navigate(e.target.getAttribute('href'));
+	}
 </script>
+
+{#snippet navLink(href, pageName)}
+	<a {href}
+	   onclick={handleNav}
+	   class:active={href === currentPath}
+	>
+		{pageName}
+	</a>
+{/snippet}
 
 <div class="nav-container">
 	<div class="nav-left">
-		<a href="/" class="name">Braeden Smith</a>
+		<a href="/" onclick={handleNav} class="name">Braeden Smith</a>
 	</div>
 
 	<nav class="nav-center">
 		<ul class="links">
 			<li>
-				<a href="/" class="active">Home</a>
+				{@render navLink("/", "Home")}
 			</li>
 			<li>
-				<a href="/Resume.pdf" target="_blank">Resume</a>
+				{@render navLink("/resume", "Resume")}
 			</li>
 		</ul>
 	</nav>

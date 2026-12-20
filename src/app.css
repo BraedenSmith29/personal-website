@@ -1,7 +1,9 @@
 :root {
   --bg-color: #ffffff;
   --card-bg-color: #f9f9f9;
+  --badge-bg-color: #f2f2f2;
   --text-color: #000000;
+  --text-negative-color: #ffffff;
   --accent-color: #c04000;
   --muted-color: #666666;
 }
@@ -29,6 +31,10 @@ h1 {
 }
 
 h2 {
+  font-size: 2rem;
+}
+
+h3 {
   font-size: 1.5rem;
 }
 
