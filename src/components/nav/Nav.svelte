@@ -58,6 +58,9 @@
 			<li>
 				{@render navLink("/resume", "Resume")}
 			</li>
+			<li>
+				{@render navLink("/projects", "Projects")}
+			</li>
 		</ul>
 	</nav>
 
@@ -142,20 +145,18 @@
 
 	@media (max-width: 45rem) {
 		.nav-container {
-			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-columns: auto;
+			gap: 0;
 			padding: 0 1rem;
+			margin-bottom: 0.5rem;
 		}
 
-		.nav-center {
-			justify-self: end;
+		.nav-left {
+			justify-self: center;
 		}
 
 		.nav-right {
 			display: none;
-		}
-
-		.name {
-			font-size: clamp(1.25rem, 5vw, 1.75rem);
 		}
 
 		.links {

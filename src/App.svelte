@@ -2,11 +2,13 @@
 	import Nav from './components/nav/Nav.svelte';
 	import Home from './pages/Home.svelte';
 	import Resume from './pages/Resume.svelte';
+	import Projects from './pages/Projects.svelte';
 	import { router } from './lib/router.svelte.js';
 
 	const pages = {
 		'/': Home,
 		'/resume': Resume,
+		'/projects': Projects,
 	};
 
 	let Page = $derived.by(() => {
