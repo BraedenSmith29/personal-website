@@ -1,8 +1,32 @@
 <script>
+	import { onMount } from 'svelte';
 	import StatusLine from './StatusLine.svelte';
 	import { router, navigate } from '../lib/router.svelte.js';
 
 	const currentPath = $derived("/" + router.path.split('/')[1]);
+
+	let linkElements = $state([]);
+	const activeLink = $derived(linkElements[currentPath]);
+
+	let indicatorStyle = $derived(getIndicatorStyle(activeLink));
+
+	function updateIndicator() {
+		indicatorStyle = getIndicatorStyle(activeLink);
+	}
+
+	function getIndicatorStyle(element) {
+		if (element) {
+			const left = element.offsetLeft + element.offsetWidth / 2;
+			return `left: ${left}px; opacity: 1;`;
+		} else {
+			return 'opacity: 0;';
+		}
+	}
+
+	onMount(() => {
+		window.addEventListener('resize', updateIndicator);
+		return () => window.removeEventListener('resize', updateIndicator);
+	});
 
 	function handleNav(e) {
 		e.preventDefault();
@@ -13,6 +37,7 @@
 {#snippet navLink(href, pageName)}
 	<a {href}
 	   onclick={handleNav}
+	   bind:this={linkElements[href]}
 	   class:active={href === currentPath}
 	>
 		{pageName}
@@ -25,6 +50,7 @@
 	</div>
 
 	<nav class="nav-center">
+		<div class="nav-indicator" style={indicatorStyle} aria-hidden="true"></div>
 		<ul class="links">
 			<li>
 				{@render navLink("/", "Home")}
@@ -75,19 +101,33 @@
 	}
 
 	nav {
+		position: relative;
 		user-select: none;
 	}
 
+	.nav-indicator {
+		position: absolute;
+		bottom: -0.4rem;
+
+		width: 0.25rem;
+		height: 0.25rem;
+		background: var(--accent-color);
+		border-radius: 50%;
+
+		transform: translateX(-50%);
+		transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
 	.links {
-		position: relative;
 		display: flex;
-		gap: 2.5rem;
+		gap: 1rem;
 		padding: 0;
 		list-style: none;
 	}
 
 	.links a {
 		position: relative;
+		padding: 0.75rem;
 		font-weight: 500;
 		color: var(--muted-color);
 
@@ -119,7 +159,11 @@
 		}
 
 		.links {
-			gap: 1rem;
+			gap: 0.25rem;
+		}
+
+		.links a {
+			padding: 0.5rem;
 		}
 	}
 </style>
