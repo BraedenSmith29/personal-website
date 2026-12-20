@@ -3,6 +3,8 @@
 	import SkillBadge from "../components/resume/SkillBadge.svelte";
 	import ResumeItem from "../components/resume/ResumeItem.svelte";
     import SectionTitle from "../components/resume/SectionTitle.svelte";
+    import TechStack from "../components/shared/TechStack.svelte";
+    import DetailsList from "../components/shared/DetailsList.svelte";
 </script>
 
 <div class="page-header">
@@ -68,20 +70,20 @@
             location="Irving, TX"
             dates="June 2024 - February 2026"
         >
-            <div class="tech-stack">
-                <span>PHP</span>
-                <span>JavaScript</span>
-                <span>React</span>
-                <span>SQL</span>
-            </div>
+            <TechStack>
+                <li>PHP</li>
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>SQL</li>
+            </TechStack>
 
-            <ul class="experience-details">
+            <DetailsList>
                 <li>Led development and release of a critical new feature integrating I-9 and E-Verify employment verification into the onboarding process, securing contracts worth upwards of $3 million.</li>
                 <li>Redesigned a legacy customer dashboard using React and a modern services architecture, enhancing usability and speed on a critical high-traffic page.</li>
                 <li>Substantially reduced response times and improved job queue efficiency by optimizing several high-impact processes to run ~25x faster through parallelization.</li>
                 <li>Ensured safe, high-quality releases by thoroughly validating new code through manual and unit testing.</li>
                 <li>Partnered with customer support to rapidly diagnose and resolve customer-reported bugs and configuration issues.</li>
-            </ul>
+            </DetailsList>
         </ResumeItem>
 
         <ResumeItem
@@ -90,17 +92,17 @@
             location="San Antonio, TX"
             dates="August 2022 - December 2022"
         >
-            <div class="tech-stack">
-                <span>C#</span>
-                <span>.NET</span>
-            </div>
+            <TechStack>
+                <li>C#</li>
+                <li>.NET</li>
+            </TechStack>
 
-            <ul class="experience-details">
+            <DetailsList>
                 <li>Led a team of interns to develop a new invoicing website using .NET Blazor, earning first place in a term-long hackathon.</li>
                 <li>Built a webpage with .NET Blazor to aggregate customer credit limit data and generate formatted Excel reports, saving accounting teams dozens of hours each quarter.</li>
                 <li>Enhanced an internal cost reporting platform by implementing key feature upgrades and resolving critical defects.</li>
                 <li>Partnered with subject matter experts and analysts to ensure complete understanding of user requirements.</li>
-            </ul>
+            </DetailsList>
         </ResumeItem>
 
         <ResumeItem
@@ -109,10 +111,10 @@
             location="College Station, TX"
             dates="March 2021 - May 2024"
         >
-            <ul class="experience-details">
+            <DetailsList>
                 <li>Supervised 15-20 technicians and served as the primary escalation point in a high-volume IT support center.</li>
                 <li>Designed and led training initiatives for new hires, improving onboarding efficiency and technical consistency.</li>
-            </ul>
+            </DetailsList>
         </ResumeItem>
     </div>
 </section>
@@ -189,45 +191,6 @@
 		flex-direction: column;
 		gap: 1.5rem;
 	}
-
-    .tech-stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 1rem;
-    }
-
-    .tech-stack span {
-        padding: 0.2rem 0.5rem;
-        font-size: 0.75rem;
-        color: var(--muted-color);
-        background: var(--badge-bg-color);
-        border-radius: 0.25rem;
-    }
-
-    .experience-details {
-        padding: 0;
-        list-style: none;
-    }
-
-    .experience-details li {
-        position: relative;
-        padding-left: 1.25rem;
-        font-size: 0.95rem;
-        line-height: 1.5;
-        color: var(--text-color);
-    }
-
-    .experience-details li:not(:last-child) {
-        margin-bottom: 0.5rem;
-    }
-
-    .experience-details li::before {
-        position: absolute;
-        left: 0;
-        color: var(--accent-color);
-        content: '•';
-    }
 
 	@media (max-width: 45rem) {
         .page-header {
