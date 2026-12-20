@@ -1,7 +1,8 @@
 <script>
 	import { Briefcase, GraduationCap, Code, User, FilePdf } from 'phosphor-svelte';
-	import SkillBadge from "../components/SkillBadge.svelte";
-	import ExperienceItem from "../components/ExperienceItem.svelte";
+	import SkillBadge from "../components/resume/SkillBadge.svelte";
+	import ResumeItem from "../components/resume/ResumeItem.svelte";
+    import SectionTitle from "../components/resume/SectionTitle.svelte";
 </script>
 
 <div class="page-header">
@@ -15,7 +16,7 @@
     </a>
 </div>
 <section class="summary-section">
-    <h2 class="section-title"><User size="1.5rem" aria-hidden="true" />Summary</h2>
+    <SectionTitle Icon={User} title="Summary" />
 	<p>
 		Software Developer with 2+ years of experience shipping production web applications. Experienced
 		across the full stack with a focus on performance, reliability, and clean system design. Passionate
@@ -23,7 +24,7 @@
 	</p>
 </section>
 <section class="skills-section">
-    <h2 class="section-title"><Code size="1.5rem" aria-hidden="true" />Skills</h2>
+    <SectionTitle Icon={Code} title="Skills" />
     <div class="skills-grid">
         <div class="skill-group">
             <h3>Languages</h3>
@@ -59,9 +60,9 @@
     </div>
 </section>
 <section class="experience-section">
-    <h2 class="section-title"><Briefcase size="1.5rem" aria-hidden="true" />Experience</h2>
+    <SectionTitle Icon={Briefcase} title="Experience" />
     <div class="experience-list">
-        <ExperienceItem
+        <ResumeItem
             title="Software Developer III"
             organization="Paycom"
             location="Irving, TX"
@@ -81,9 +82,9 @@
                 <li>Ensured safe, high-quality releases by thoroughly validating new code through manual and unit testing.</li>
                 <li>Partnered with customer support to rapidly diagnose and resolve customer-reported bugs and configuration issues.</li>
             </ul>
-        </ExperienceItem>
+        </ResumeItem>
 
-        <ExperienceItem
+        <ResumeItem
             title="Applications Developer Intern"
             organization="Marathon Petroleum Corporation"
             location="San Antonio, TX"
@@ -100,9 +101,9 @@
                 <li>Enhanced an internal cost reporting platform by implementing key feature upgrades and resolving critical defects.</li>
                 <li>Partnered with subject matter experts and analysts to ensure complete understanding of user requirements.</li>
             </ul>
-        </ExperienceItem>
+        </ResumeItem>
 
-        <ExperienceItem
+        <ResumeItem
             title="Student Coordinator (Shift Supervisor)"
             organization="Texas A&M University - Help Desk Central"
             location="College Station, TX"
@@ -112,19 +113,19 @@
                 <li>Supervised 15-20 technicians and served as the primary escalation point in a high-volume IT support center.</li>
                 <li>Designed and led training initiatives for new hires, improving onboarding efficiency and technical consistency.</li>
             </ul>
-        </ExperienceItem>
+        </ResumeItem>
     </div>
 </section>
 <section class="education-section">
-    <h2 class="section-title"><GraduationCap size="1.5rem" aria-hidden="true" />Education</h2>
-    <ExperienceItem
+    <SectionTitle Icon={GraduationCap} title="Education" />
+    <ResumeItem
         title="Bachelor of Science in Computer Science"
         organization="Texas A&M University"
         location="College Station, TX"
         dates="Graduated May 2024"
     >
         <p>Graduated with a 3.826 GPA. I also have a minor in Engineering Project Management.</p>
-    </ExperienceItem>
+    </ResumeItem>
 </section>
 
 <style>
@@ -160,29 +161,6 @@
 
 	section {
 		margin-bottom: 3rem;
-	}
-
-	.section-title {
-		position: relative;
-		display: flex;
-		padding-bottom: 0.5rem;
-		margin-bottom: 1rem;
-	}
-
-	.section-title :global(svg) {
-		flex-shrink: 0;
-		align-self: center;
-		margin-right: 0.5rem;
-		color: var(--accent-color);
-	}
-
-	.section-title::after {
-		position: absolute;
-		bottom: 0;
-		width: 2.5rem;
-		height: 2px;
-		content: '';
-		background: rgba(0, 0, 0, 0.2);
 	}
 
 	.summary-section p {

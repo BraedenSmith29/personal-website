@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import StatusLine from './StatusLine.svelte';
-	import { router, navigate } from '../lib/router.svelte.js';
+	import { router, navigate } from '../../lib/router.svelte.js';
 
 	const currentPath = $derived("/" + router.path.split('/')[1]);
 

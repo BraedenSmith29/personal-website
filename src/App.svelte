@@ -1,5 +1,5 @@
 <script>
-	import Nav from './components/Nav.svelte';
+	import Nav from './components/nav/Nav.svelte';
 	import Home from './pages/Home.svelte';
 	import Resume from './pages/Resume.svelte';
 	import { router } from './lib/router.svelte.js';
