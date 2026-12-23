@@ -29,8 +29,19 @@
 	});
 
 	function handleNav(e) {
+		if (
+			e.defaultPrevented ||
+			e.button !== 0 ||
+			e.ctrlKey ||
+			e.shiftKey ||
+			e.altKey ||
+			e.metaKey
+		) {
+			return;
+		}
+
 		e.preventDefault();
-		navigate(e.target.getAttribute('href'));
+		navigate(e.currentTarget.getAttribute('href'));
 	}
 </script>
 
