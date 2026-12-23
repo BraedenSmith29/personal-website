@@ -10,6 +10,7 @@
 </hgroup>
 <div class="projects-list">
 	<ProjectItem
+		id="animap"
 		projectName="AniMap"
 		sourceUrl="https://github.com/BraedenSmith29/animap"
 		dates="March 2026 - May 2026"
@@ -32,6 +33,7 @@
 		</DetailsList>
 	</ProjectItem>
 	<ProjectItem
+		id="dedupe"
 		projectName="Dedupe: Tab Deduplicator"
 		sourceUrl="https://github.com/BraedenSmith29/dedupe"
 		dates="February 2026 - March 2026"
@@ -50,6 +52,7 @@
 		</DetailsList>
 	</ProjectItem>
 	<ProjectItem
+		id="homelab"
 		projectName="Personal Homelab Server"
 		dates="Ongoing"
 	>

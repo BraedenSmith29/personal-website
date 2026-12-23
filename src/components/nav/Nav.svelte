@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import StatusLine from './StatusLine.svelte';
-	import { router, navigate } from '../../lib/router.svelte.js';
+	import { router, anchorNavigate } from '../../lib/router.svelte.js';
 
 	const currentPath = $derived("/" + router.path.split('/')[1]);
 
@@ -27,27 +27,11 @@
 		window.addEventListener('resize', updateIndicator);
 		return () => window.removeEventListener('resize', updateIndicator);
 	});
-
-	function handleNav(e) {
-		if (
-			e.defaultPrevented ||
-			e.button !== 0 ||
-			e.ctrlKey ||
-			e.shiftKey ||
-			e.altKey ||
-			e.metaKey
-		) {
-			return;
-		}
-
-		e.preventDefault();
-		navigate(e.currentTarget.getAttribute('href'));
-	}
 </script>
 
 {#snippet navLink(href, pageName)}
 	<a {href}
-	   onclick={handleNav}
+	   onclick={anchorNavigate}
 	   bind:this={linkElements[href]}
 	   class:active={href === currentPath}
 	>
@@ -57,7 +41,7 @@
 
 <div class="nav-container">
 	<div class="nav-left">
-		<a href="/" onclick={handleNav} class="name">Braeden Smith</a>
+		<a href="/" onclick={anchorNavigate} class="name">Braeden Smith</a>
 	</div>
 
 	<nav class="nav-center">
