@@ -1,7 +1,8 @@
 <script>
-    import { GithubLogo } from "phosphor-svelte";
+    import { ArrowRight, GithubLogo } from "phosphor-svelte";
+    import { anchorNavigate } from "../../lib/router.svelte.js";
 
-    const { children, projectName, sourceUrl, dates } = $props();
+    const { children, id, projectName, sourceUrl, dates } = $props();
 </script>
 
 <div class="project-item">
@@ -9,7 +10,7 @@
         <div class="title-group">
             <h3>{projectName}</h3>
             {#if sourceUrl}
-                <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
+                <a class="project-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">
                     <GithubLogo size="1.125rem" />
                     <span>GitHub</span>
                 </a>
@@ -19,6 +20,11 @@
     </div>
 
     {@render children()}
+
+    <a class="more-info" href="/projects/{id}" onclick={anchorNavigate}>
+        <span>More details</span>
+        <ArrowRight size="1rem" />
+    </a>
 </div>
 
 <style>
@@ -40,10 +46,12 @@
         align-items: center;
     }
 
-    .title-group a {
+    .project-link {
         display: flex;
         gap: 0.4rem;
         align-items: center;
+        padding: 1rem;
+        margin: -1rem;
         font-size: 0.9rem;
         color: var(--accent-color);
     }
@@ -51,6 +59,16 @@
     .dates {
         font-size: 0.9rem;
         color: var(--muted-color);
+    }
+
+    .more-info {
+        display: flex;
+        gap: 0.4rem;
+        align-items: center;
+        width: fit-content;
+        padding: 1rem;
+        margin: 0 -1rem -1rem;
+        color: var(--accent-color);
     }
 
     @media (max-width: 45rem) {
