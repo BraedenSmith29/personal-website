@@ -93,9 +93,12 @@
 		border-radius: 8px;
 		transition: background-color 0.2s ease, opacity 0.2s ease;
 
-		&:hover {
-			background-color: var(--card-bg-color);
-			opacity: 0.9;
+		/** Only hover effect for actual mice/touchpads **/
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				background-color: var(--card-bg-color);
+				opacity: 0.9;
+			}
 		}
 
 		&:not(:last-child)::after {
