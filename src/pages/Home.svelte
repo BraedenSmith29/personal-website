@@ -195,6 +195,10 @@
             align-items: center;
         }
 
+        .about-heading {
+            text-align: center;
+        }
+
         .about img.portrait {
             display: block;
             width: 100%;
