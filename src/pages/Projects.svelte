@@ -88,6 +88,15 @@
 
 	.projects-list > :global(*) {
 		position: relative;
+		padding: 1.5rem;
+		margin: 0 -1.5rem;
+		border-radius: 8px;
+		transition: background-color 0.2s ease, opacity 0.2s ease;
+
+		&:hover {
+			background-color: var(--card-bg-color);
+			opacity: 0.9;
+		}
 
 		&:not(:last-child)::after {
 			position: absolute;
