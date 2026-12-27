@@ -72,6 +72,9 @@
 			<li>
 				{@render navLink("/projects", "Projects")}
 			</li>
+			<li>
+				{@render navLink("/writings", "Writings")}
+			</li>
 		</ul>
 	</nav>
 
