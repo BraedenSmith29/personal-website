@@ -1,0 +1,205 @@
+<script>
+	import { Briefcase, GraduationCap, Code, User, FilePdf } from 'phosphor-svelte';
+	import SkillBadge from "../components/resume/SkillBadge.svelte";
+	import ResumeItem from "../components/resume/ResumeItem.svelte";
+    import SectionTitle from "../components/resume/SectionTitle.svelte";
+    import TechStack from "../components/shared/TechStack.svelte";
+    import DetailsList from "../components/shared/DetailsList.svelte";
+</script>
+
+<div class="page-header">
+    <hgroup>
+        <h1>Resume</h1>
+        <p>A brief overview of my professional experience and skills.</p>
+    </hgroup>
+    <a href="/Resume.pdf" target="_blank" class="btn-download">
+        <FilePdf size="1.25rem" />
+        View PDF
+    </a>
+</div>
+<section class="summary-section">
+    <SectionTitle Icon={User} title="Summary" />
+	<p>
+		Software Developer with 2+ years of experience shipping production web applications. Experienced
+		across the full stack with a focus on performance, reliability, and clean system design. Passionate
+		about building things people users love to use.
+	</p>
+</section>
+<section class="skills-section">
+    <SectionTitle Icon={Code} title="Skills" />
+    <div class="skills-grid">
+        <div class="skill-group">
+            <h3>Languages</h3>
+            <div class="skill-badges">
+                <SkillBadge skill="TypeScript" slug="typescript" />
+                <SkillBadge skill="JavaScript" slug="javascript" />
+                <SkillBadge skill="C#" slug="dotnet" />
+                <SkillBadge skill="SQL" slug="sqlite" />
+                <SkillBadge skill="PHP" slug="php" />
+                <SkillBadge skill="HTML" slug="html5" />
+                <SkillBadge skill="CSS" slug="css" />
+                <SkillBadge skill="Java" slug="openjdk" />
+                <SkillBadge skill="Go" slug="go" />
+                <SkillBadge skill="C++" slug="cplusplus" />
+                <SkillBadge skill="Python" slug="python" />
+                <SkillBadge skill="Ruby" slug="ruby" />
+            </div>
+        </div>
+        <div class="skill-group">
+            <h3>Technologies</h3>
+            <div class="skill-badges">
+                <SkillBadge skill="React" slug="react" />
+                <SkillBadge skill="jQuery" slug="jquery" />
+                <SkillBadge skill="Svelte" slug="svelte" />
+                <SkillBadge skill="Ruby on Rails" slug="rubyonrails" />
+                <SkillBadge skill="Docker" slug="docker" />
+                <SkillBadge skill="Bash" slug="gnubash" />
+                <SkillBadge skill="Git" slug="git" />
+                <SkillBadge skill="GitHub" slug="github" />
+                <SkillBadge skill="GitLab" slug="gitlab" />
+            </div>
+        </div>
+    </div>
+</section>
+<section class="experience-section">
+    <SectionTitle Icon={Briefcase} title="Experience" />
+    <div class="experience-list">
+        <ResumeItem
+            title="Software Developer III"
+            organization="Paycom"
+            location="Irving, TX"
+            dates="June 2024 - February 2026"
+        >
+            <TechStack>
+                <li>PHP</li>
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>SQL</li>
+            </TechStack>
+
+            <DetailsList>
+                <li>Led development and release of a critical new feature integrating I-9 and E-Verify employment verification into the onboarding process, securing contracts worth upwards of $3 million.</li>
+                <li>Redesigned a legacy customer dashboard using React and a modern services architecture, enhancing usability and speed on a critical high-traffic page.</li>
+                <li>Substantially reduced response times and improved job queue efficiency by optimizing several high-impact processes to run ~25x faster through parallelization.</li>
+                <li>Ensured safe, high-quality releases by thoroughly validating new code through manual and unit testing.</li>
+                <li>Partnered with customer support to rapidly diagnose and resolve customer-reported bugs and configuration issues.</li>
+            </DetailsList>
+        </ResumeItem>
+
+        <ResumeItem
+            title="Applications Developer Intern"
+            organization="Marathon Petroleum Corporation"
+            location="San Antonio, TX"
+            dates="August 2022 - December 2022"
+        >
+            <TechStack>
+                <li>C#</li>
+                <li>.NET</li>
+            </TechStack>
+
+            <DetailsList>
+                <li>Led a team of interns to develop a new invoicing website using .NET Blazor, earning first place in a term-long hackathon.</li>
+                <li>Built a webpage with .NET Blazor to aggregate customer credit limit data and generate formatted Excel reports, saving accounting teams dozens of hours each quarter.</li>
+                <li>Enhanced an internal cost reporting platform by implementing key feature upgrades and resolving critical defects.</li>
+                <li>Partnered with subject matter experts and analysts to ensure complete understanding of user requirements.</li>
+            </DetailsList>
+        </ResumeItem>
+
+        <ResumeItem
+            title="Student Coordinator (Shift Supervisor)"
+            organization="Texas A&M University - Help Desk Central"
+            location="College Station, TX"
+            dates="March 2021 - May 2024"
+        >
+            <DetailsList>
+                <li>Supervised 15-20 technicians and served as the primary escalation point in a high-volume IT support center.</li>
+                <li>Designed and led training initiatives for new hires, improving onboarding efficiency and technical consistency.</li>
+            </DetailsList>
+        </ResumeItem>
+    </div>
+</section>
+<section class="education-section">
+    <SectionTitle Icon={GraduationCap} title="Education" />
+    <ResumeItem
+        title="Bachelor of Science in Computer Science"
+        organization="Texas A&M University"
+        location="College Station, TX"
+        dates="Graduated May 2024"
+    >
+        <p>Graduated with a 3.826 GPA. I also have a minor in Engineering Project Management.</p>
+    </ResumeItem>
+</section>
+
+<style>
+	.page-header {
+		display: flex;
+        gap: 1.5rem;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 2rem;
+	}
+
+	.page-header p {
+		margin: 0;
+		font-size: 1.1rem;
+		color: var(--muted-color);
+	}
+
+	.btn-download {
+		display: inline-flex;
+		gap: 0.5rem;
+		align-items: center;
+		padding: 0.75rem 1.25rem;
+		font-size: 0.9rem;
+		color: var(--text-negative-color);
+		background: var(--accent-color);
+		border-radius: 0.5rem;
+
+		&:hover {
+            text-decoration: none;
+			opacity: 0.9;
+		}
+	}
+
+	section {
+		margin-bottom: 3rem;
+	}
+
+	.summary-section p {
+		font-size: 1.1rem;
+		line-height: 1.7;
+	}
+
+	.skills-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+	}
+
+	.skill-group h3 {
+		margin-bottom: 1rem;
+	}
+
+	.skill-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.experience-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	@media (max-width: 45rem) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+		.skills-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
